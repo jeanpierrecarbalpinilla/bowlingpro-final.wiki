@@ -18,7 +18,7 @@ A continuación se detallan los artefactos técnicos diseñados para cumplir con
 * [[Diagrama de secuencia login autenticación]]
 * [[Diagrama de secuencia — cálculo de puntaje]]
 * [[Diagrama de actividades  flujo de aprendizaje]]
-* [[Diagrama de actividades flujo de registro de partidas]]
+* [[Diagrama de actividades  flujo de registro de partidas]]
 
 ---
 *Nota: La arquitectura prioriza la lógica de negocio crítica, enfocándose en la implementación completa del acceso seguro y el motor de puntuación oficial.*
