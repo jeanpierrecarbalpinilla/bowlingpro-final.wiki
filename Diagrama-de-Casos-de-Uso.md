@@ -1,4 +1,4 @@
-"""mermaid"""
+```mermaid
 actor Jugador
 actor Entrenador
 actor Administrador
