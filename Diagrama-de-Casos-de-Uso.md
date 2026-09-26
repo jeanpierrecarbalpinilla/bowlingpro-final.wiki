@@ -1,3 +1,4 @@
+```mermaid
 flowchart LR
     %% Actores
     Jugador([👤 Jugador])
@@ -16,6 +17,23 @@ flowchart LR
         UC7(Gestionar Lecciones)
     end
 
+    %% Interacciones del Jugador
+    Jugador --> UC1
+    Jugador --> UC2
+    Jugador --> UC3
+    Jugador --> UC4
+    Jugador --> UC5
+
+    %% Interacciones del Entrenador
+    Entrenador --> UC2
+    Entrenador --> UC6
+
+    %% Interacciones del Administrador
+    Administrador --> UC2
+    Administrador --> UC7
+
+    %% Relación Include
+    UC3 -. "<< include >>" .-> UC4
     %% Interacciones del Jugador
     Jugador --> UC1
     Jugador --> UC2
