@@ -1,28 +1,35 @@
-```mermaid
-actor Jugador
-actor Entrenador
-actor Administrador
+flowchart LR
+    %% Actores
+    Jugador([👤 Jugador])
+    Entrenador([👤 Entrenador])
+    Administrador([👤 Administrador])
 
-package "BowlingPro - Sistema Core" {
-  usecase "Registrarse" as UC1
-  usecase "Iniciar Sesión" as UC2
-  usecase "Registrar Lanzamiento" as UC3
-  usecase "Consultar Puntaje (Motor)" as UC4
-  usecase "Ver Historial y Estadísticas" as UC5
-  usecase "Ver Progreso del Grupo" as UC6
-  usecase "Gestionar Lecciones" as UC7
-}
+    %% Sistema Core
+    subgraph Sistema [BowlingPro - Sistema Core]
+        direction TB
+        UC1(Registrarse)
+        UC2(Iniciar Sesión)
+        UC3(Registrar Lanzamiento)
+        UC4(Consultar Puntaje)
+        UC5(Ver Historial y Estadísticas)
+        UC6(Ver Progreso del Grupo)
+        UC7(Gestionar Lecciones)
+    end
 
-Jugador --> UC1
-Jugador --> UC2
-Jugador --> UC3
-Jugador --> UC4
-Jugador --> UC5
+    %% Interacciones del Jugador
+    Jugador --> UC1
+    Jugador --> UC2
+    Jugador --> UC3
+    Jugador --> UC4
+    Jugador --> UC5
 
-Entrenador --> UC2
-Entrenador --> UC6
+    %% Interacciones del Entrenador
+    Entrenador --> UC2
+    Entrenador --> UC6
 
-Administrador --> UC2
-Administrador --> UC7
+    %% Interacciones del Administrador
+    Administrador --> UC2
+    Administrador --> UC7
 
-UC3 ..> UC4 : <<include>>
+    %% Relación Include
+    UC3 -. "<< include >>" .-> UC4
