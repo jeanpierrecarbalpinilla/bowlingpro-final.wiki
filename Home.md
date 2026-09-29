@@ -15,7 +15,6 @@ A continuación se detallan los artefactos técnicos diseñados para cumplir con
 
 * [[Diagrama de Casos de Uso]]
 * [[diagrama de arquitectura]]
-* [[DIAGRAMA DE CLASES]]
 * [[Diagrama de clases de dominio]]
 * [[Diagrama de secuencia login autenticación]]
 * [[Diagrama de secuencia ‐ cálculo de puntaje]]
