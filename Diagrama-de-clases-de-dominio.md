@@ -1,38 +1,42 @@
 ```mermaid
 classDiagram
     class Usuario {
-        +String id
-        +String nombre
-        +String correo
-        +String contrasenaHash
-        +String rol
-        registrarse()
-        iniciarSesion()
+        +String uid
+        +String email
+        +String role
+        +String groupId
     }
 
     class Jugador {
-        +String nivelActual
-        +List~Partida~ historial
-        verEstadisticas()
-        registrarLanzamiento()
+        +String level
+        +verEstadisticas()
+        +registrarPartida()
     }
 
     class Entrenador {
-        +List~Jugador~ grupoAsignado
-        verProgresoJugador(jugador)
-        dejarRetroalimentacion(jugador, comentario)
+        +verProgresoJugador(jugador)
+        +dejarComentario(jugador, texto)
     }
 
     class Administrador {
-        gestionarLeccion(leccion)
+        +gestionarLeccion(leccion)
+    }
+
+    class Grupo {
+        +String groupId
     }
 
     class Partida {
         +String id
-        +Date fecha
-        +int puntajeTotal
-        +List~Frame~ frames
-        calcularPuntajeTotal()
+        +String uid
+        +DateTime fecha
+        +int strikes
+        +int spares
+        +int pinesDerribados
+        +bool terminada
+        +registrarLanzamiento(pines)
+        +puntajeFrame(numero)
+        +puntajeTotal()
     }
 
     class Frame {
@@ -40,28 +44,40 @@ classDiagram
         +List~int~ lanzamientos
         +bool esStrike
         +bool esSpare
+        +bool esFrame10
+        +bool completo
         +bool cerrado
-        calcularPuntajeFrame()
     }
 
     class Leccion {
         +String titulo
         +String nivel
-        +String contenido
-        +Evaluacion evaluacion
+        +String contenidoUrl
+        +String descripcionPasoAPaso
     }
 
     class Evaluacion {
         +List~Pregunta~ preguntas
-        +int calificacionMinima
-        calificar(respuestas)
+        +double calificacionMinima
+        +calificar(respuestas)
+        +aprobo(calificacion)
     }
 
-    class Reto {
-        +String descripcion
-        +String condicionCumplimiento
-        +bool completado
-        validarCumplimiento(historial)
+    class Pregunta {
+        +String enunciado
+        +List~String~ opciones
+        +int respuestaCorrecta
+    }
+
+    class ProgresoUsuario {
+        +Map leccionesCompletadas
+    }
+
+    class Comentario {
+        +String jugadorUid
+        +String entrenadorUid
+        +String texto
+        +DateTime fecha
     }
 
     class Insignia {
@@ -69,14 +85,25 @@ classDiagram
         +String criterio
     }
 
+    class Reto {
+        <<futuro>>
+        +String descripcion
+        +validarCumplimiento(historial)
+    }
+
     Usuario <|-- Jugador
     Usuario <|-- Entrenador
     Usuario <|-- Administrador
-    Jugador "1" --> "*" Partida
-    Partida "1" --> "*" Frame
-    Jugador "*" --> "*" Leccion : completa
-    Leccion "1" --> "1" Evaluacion
-    Jugador "*" --> "*" Reto : cumple
-    Reto "1" --> "1" Insignia
-    Entrenador "1" --> "*" Jugador : supervisa
+    Entrenador "1" --> "1" Grupo : dirige
+    Grupo "1" o-- "*" Jugador : agrupa
+    Jugador "1" --> "*" Partida : registra
+    Partida "1" *-- "10" Frame : contiene
+    Jugador "1" --> "1" ProgresoUsuario : tiene
+    ProgresoUsuario "*" --> "*" Leccion : registra
+    Leccion "1" --> "1" Evaluacion : tiene
+    Evaluacion "1" *-- "*" Pregunta : incluye
+    Entrenador "1" --> "*" Comentario : escribe
+    Comentario "*" --> "1" Jugador : dirigido a
+    Jugador "*" --> "*" Insignia : obtiene
+    Reto "*" --> "1" Insignia : otorga
 ```
