@@ -14,9 +14,11 @@ Bienvenido a la base de conocimiento oficial de **BowlingPro**. Este espacio cen
 A continuación se detallan los artefactos técnicos diseñados para cumplir con la consistencia técnica del proyecto. Haz clic en cada enlace para ver los diagramas:
 
 * [[Diagrama de Casos de Uso]]
+* [[diagrama de arquitectura]]
+* [[DIAGRAMA DE CLASES]]
 * [[Diagrama de clases de dominio]]
 * [[Diagrama de secuencia login autenticación]]
-* [[Diagrama de secuencia - cálculo de puntaje]]
+* [[Diagrama de secuencia ‐ cálculo de puntaje]]
 * [[Diagrama de actividades  flujo de aprendizaje]]
 * [[Diagrama de actividades  flujo de registro de partidas]]
 
