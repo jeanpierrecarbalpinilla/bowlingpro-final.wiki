@@ -1,20 +1,22 @@
 ```mermaid
 sequenceDiagram
-    participant U as Usuario
-    participant App as App Móvil
-    participant Auth as Servicio de Autenticación
-    participant DB as Base de Datos
+    actor U as Usuario
+    participant App as App Movil
+    participant Auth as Firebase Auth
+    participant Gate as AuthGate
+    participant DB as Firestore users
 
-    U->>App: Ingresa correo y contraseña
-    App->>Auth: validarCredenciales(correo, contrasena)
-    Auth->>DB: buscarUsuario(correo)
-    DB-->>Auth: datosUsuario o null
-    alt Usuario existe y contraseña correcta
-        Auth-->>App: token de sesión + rol
-        App->>App: Redirigir según rol (jugador/entrenador/administrador)
-        App-->>U: Mostrar pantalla principal
-    else Credenciales inválidas
-        Auth-->>App: error de autenticación
+    U->>App: Ingresa correo y contrasena
+    App->>Auth: signInWithEmailAndPassword(correo, contrasena)
+    alt Credenciales validas
+        Auth-->>App: Sesion iniciada
+        Auth-->>Gate: authStateChanges emite User
+        Gate-->>U: Muestra HomeScreen
+        App->>DB: Leer users/uid (role)
+        DB-->>App: role
+        App-->>U: Tarjeta Coaching solo si role = entrenador
+    else Credenciales invalidas
+        Auth-->>App: FirebaseAuthException
         App-->>U: Mostrar mensaje de error
     end
 ```
