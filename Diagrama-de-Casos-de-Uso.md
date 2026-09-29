@@ -1,53 +1,65 @@
 ```mermaid
 flowchart LR
-    %% Actores
     Jugador([👤 Jugador])
     Entrenador([👤 Entrenador])
     Administrador([👤 Administrador])
 
-    %% Sistema Core
     subgraph Sistema [BowlingPro - Sistema Core]
         direction TB
+
+        %% Épica 1 - Acceso seguro
         UC1(Registrarse)
         UC2(Iniciar Sesión)
+
+        %% Épica 2 - Aprendizaje
+        UC7(Elegir Nivel de Dificultad)
+        UC8(Consultar Lección)
+        UC9(Resolver Evaluación)
+
+        %% Épica 3 - Puntuación oficial
         UC3(Registrar Lanzamiento)
         UC4(Consultar Puntaje)
+        UC6(Guardar Partida)
         UC5(Ver Historial y Estadísticas)
-        UC6(Ver Progreso del Grupo)
-        UC7(Gestionar Lecciones)
+
+        %% Gamificación
+        UC11(Obtener Insignia Primer Strike)
+
+        %% Épica 4 - Coaching
+        UC10(Ver Progreso del Grupo)
+        UC12(Dejar Comentarios al Jugador)
+
+        %% Administración
+        UC13(Gestionar Lecciones)
     end
 
-    %% Interacciones del Jugador
+    %% Jugador
     Jugador --> UC1
     Jugador --> UC2
+    Jugador --> UC7
     Jugador --> UC3
-    Jugador --> UC4
+    Jugador --> UC6
     Jugador --> UC5
 
-    %% Interacciones del Entrenador
+    %% Entrenador
+    Entrenador --> UC1
     Entrenador --> UC2
-    Entrenador --> UC6
+    Entrenador --> UC10
 
-    %% Interacciones del Administrador
+    %% Administrador
     Administrador --> UC2
-    Administrador --> UC7
+    Administrador --> UC13
 
-    %% Relación Include
+    %% Include
     UC3 -. "<< include >>" .-> UC4
-    %% Interacciones del Jugador
-    Jugador --> UC1
-    Jugador --> UC2
-    Jugador --> UC3
-    Jugador --> UC4
-    Jugador --> UC5
+    UC7 -. "<< include >>" .-> UC2
+    UC5 -. "<< include >>" .-> UC2
+    UC10 -. "<< include >>" .-> UC2
 
-    %% Interacciones del Entrenador
-    Entrenador --> UC2
-    Entrenador --> UC6
-
-    %% Interacciones del Administrador
-    Administrador --> UC2
-    Administrador --> UC7
-
-    %% Relación Include
-    UC3 -. "<< include >>" .-> UC4
+    %% Extend
+    UC8 -. "<< extend >>" .-> UC7
+    UC9 -. "<< extend >>" .-> UC8
+    UC6 -. "<< extend >>" .-> UC3
+    UC11 -. "<< extend >>" .-> UC6
+    UC12 -. "<< extend >>" .-> UC10
+```
