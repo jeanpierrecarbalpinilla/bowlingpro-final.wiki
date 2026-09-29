@@ -22,4 +22,5 @@ A continuación se detallan los artefactos técnicos diseñados para cumplir con
 * [[Diagrama de actividades  flujo de registro de partidas]]
 
 ---
-*Nota: La arquitectura prioriza la lógica de negocio crítica, enfocándose en la implementación completa del acceso seguro y el motor de puntuación oficial.*
+Prompts de ia en desarrollo
+* [[Prompts de  IA]]
